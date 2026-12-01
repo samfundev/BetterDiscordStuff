@@ -151,8 +151,7 @@ function getStack() {
 	Error.prepareStackTrace = original;
 	return stack;
 }
-if (exports.dismissWarning) exports.dismissWarning();
-exports.dismissWarning = null;
+let dismissWarning = null;
 var missingFeatures = [];
 function missingModule({ name = "<unnamed>", feature, fatal = false }) {
 	const stack = getStack();
@@ -3524,7 +3523,7 @@ module.exports = class ChannelTabs {
 		pluginMeta = meta;
 	}
 	start(isRetry = false) {
-		if (isRetry && !BdApi.Plugins.isEnabled(config.info.name)) return;
+		if (isRetry && !BdApi.Plugins.isEnabled(this.meta.name)) return;
 		if (!UserStore.getCurrentUser())
 			return setTimeout(() => this.start(true), 1e3);
 		patches = [];

@@ -31,8 +31,7 @@ function getStack() {
 	return stack;
 }
 
-if (this.dismissWarning) this.dismissWarning();
-this.dismissWarning = null;
+let dismissWarning = null;
 let missingFeatures = [];
 function missingModule({ name = "<unnamed>", feature, fatal = false }) {
 	const stack = getStack();
@@ -3474,7 +3473,7 @@ module.exports = class ChannelTabs {
 
 	start(isRetry = false) {
 		//console.warn("CT Start");
-		if (isRetry && !BdApi.Plugins.isEnabled(config.info.name)) return;
+		if (isRetry && !BdApi.Plugins.isEnabled(this.meta.name)) return;
 		if (!UserStore.getCurrentUser())
 			return setTimeout(() => this.start(true), 1000);
 		//console.warn(UserStore.getCurrentUser());
